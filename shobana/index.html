@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Placement Preparation Portal</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      transition: 0.3s ease all;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 15px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 24px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 25px 30px;
+      width: 350px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 1s ease;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    input {
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(255, 255, 255, 0.4);
+    }
+
+    .link {
+      text-align: center;
+      color: #fff;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    #dashboard {
+      display: none;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .quiz-card, #resultBox, #leaderboardBox {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      padding: 20px;
+      width: 340px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      color: #fff;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    h2, h3 {
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    th {
+      color: #ffda79;
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>Smart Placement Preparation Portal 🚀</header>
+
+  <!-- Signup -->
+  <div class="container" id="signupForm">
+    <h2>Signup</h2>
+    <input type="text" id="signupName" placeholder="Enter your name" required />
+    <input type="email" id="signupEmail" placeholder="Enter your email" required />
+    <input type="password" id="signupPass" placeholder="Enter password" required />
+    <button onclick="signup()">Create Account</button>
+    <div class="link" onclick="showLogin()">Already have an account? Login</div>
+  </div>
+
+  <!-- Login -->
+  <div class="container" id="loginForm" style="display:none;">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Enter email" />
+    <input type="password" id="loginPass" placeholder="Enter password" />
+    <button onclick="login()">Login</button>
+    <div class="link" onclick="showSignup()">New user? Signup</div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <h2>Welcome, <span id="userName"></span> 👋</h2>
+    <p>Select a quiz category:</p>
+    <button onclick="startQuiz('aptitude')">🧮 Aptitude</button>
+    <button onclick="startQuiz('coding')">💻 Coding</button>
+    <button onclick="startQuiz('hr')">💬 HR Interview</button>
+    <button onclick="showLeaderboard()">🏆 Leaderboard</button>
+    <button onclick="logout()">Logout</button>
+
+    <div class="quiz-card" id="quizBox" style="display:none;">
+      <h3 id="quizTitle"></h3>
+      <p id="question"></p>
+      <div id="options"></div>
+      <button id="nextBtn" onclick="nextQuestion()" style="margin-top:10px;">Next</button>
+    </div>
+
+    <div id="resultBox" class="quiz-card">
+      <h3>🎯 Quiz Completed!</h3>
+      <p><strong>Your Score:</strong> <span id="finalScore">0</span> / <span id="totalQ"></span></p>
+      <button onclick="saveScore()">Save Score</button>
+      <button onclick="showLeaderboard()">🏆 View Leaderboard</button>
+      <button onclick="goHome()">Go Back</button>
+    </div>
+
+    <div id="leaderboardBox" class="quiz-card">
+      <h3>🏆 Leaderboard (Top 5)</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Name</th><th>Score</th></tr></thead>
+        <tbody id="leaderboardTable"></tbody>
+      </table>
+      <button onclick="goHome()">Go Back</button>
+    </div>
+  </div>
+
+  <footer>© 2025 Smart Placement Preparation Portal | Made by Shobana 💙</footer>
+
+  <script>
+    // Login & Signup
+    function showLogin() {
+      document.getElementById('signupForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    }
+
+    function showSignup() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('signupForm').style.display = 'block';
+    }
+
+    function signup() {
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const pass = document.getElementById('signupPass').value;
+      if (name && email && pass) {
+        localStorage.setItem('userName', name);
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userPass', pass);
+        alert('Signup successful! Please login.');
+        showLogin();
+      } else alert('Fill all fields!');
+    }
+
+    function login() {
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPass').value;
+      if (email === localStorage.getItem('userEmail') && pass === localStorage.getItem('userPass')) {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        document.getElementById('userName').innerText = localStorage.getItem('userName');
+      } else alert('Invalid email or password!');
+    }
+
+    function logout() {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    }
+
+    // Quiz Data
+    const aptitudeQuiz = [
+      { q: "25% of 400 = ?", options: ["50", "75", "100", "125"], ans: 3 },
+      { q: "Average of 10,20,30,40,50 = ?", options: ["20", "25", "30", "35"], ans: 3 },
+      { q: "Simple Interest for ₹1000 at 10% for 2 years?", options: ["₹100", "₹200", "₹300", "₹400"], ans: 2 },
+      { q: "12 × 8 ÷ 4 = ?", options: ["16", "18", "24", "30"], ans: 1 },
+      { q: "Ratio of 2 hours to 30 mins?", options: ["2:1", "3:1", "4:1", "5:1"], ans: 3 },
+    ];
+
+    const codingQuiz = [
+      { q: "Output of print(2**3)?", options: ["5", "6", "8", "9"], ans: 3 },
+      { q: "Which uses System.out.println()?", options: ["Python", "C", "Java", "C++"], ans: 3 },
+      { q: "HTML stands for?", options: ["Hyper Trainer", "Hyper Text", "High Text", "None"], ans: 2 },
+      { q: "Keyword to define function in Python?", options: ["fun", "def", "function", "define"], ans: 2 },
+      { q: "CSS used for?", options: ["Styling", "Logic", "Database", "Server"], ans: 1 },
+    ];
+
+    const hrQuiz = [
+      { q: "Tell me about yourself.", options: ["Intro & strengths", "Read resume", "Say nothing", "Only marks"], ans: 1 },
+      { q: "Why should we hire you?", options: ["Need job", "Add value", "Better than others", "None"], ans: 2 },
+      { q: "What are your strengths?", options: ["Weaknesses", "Bad habits", "Positive traits", "Nothing"], ans: 3 },
+      { q: "Where do you see yourself in 5 years?", options: ["Manager", "Same position", "Retired", "No idea"], ans: 1 },
+      { q: "What motivates you?", options: ["Money", "Growth & learning", "Others' failure", "Luck"], ans: 2 },
+    ];
+
+    let currentQuiz = [];
+    let index = 0, score = 0;
+
+    function startQuiz(type) {
+      document.getElementById('quizBox').style.display = 'block';
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('leaderboardBox').style.display = 'none';
+      index = 0; score = 0;
+
+      if (type === 'aptitude') currentQuiz = aptitudeQuiz;
+      else if (type === 'coding') currentQuiz = codingQuiz;
+      else currentQuiz = hrQuiz;
+
+      document.getElementById('quizTitle').innerText = type.toUpperCase() + " QUIZ";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = currentQuiz[index];
+      document.getElementById('question').innerText = q.q;
+      const optDiv = document.getElementById('options');
+      optDiv.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i + 1);
+        optDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      if (selected === currentQuiz[index].ans) score += 10;
+      index++;
+      if (index < currentQuiz.length) showQuestion();
+      else showResult();
+    }
+
+    function showResult() {
+      document.getElementById('quizBox').style.display = 'none';
+      document.getElementById('resultBox').style.display = 'block';
+      document.getElementById('finalScore').innerText = score;
+      document.getElementById('totalQ').innerText = currentQuiz.length * 10;
+    }
+
+    function saveScore() {
+      const name = localStorage.getItem('userName');
+      const entry = { name: name, score: score };
+      let leaderboard = JSON.parse(localStorage.getItem('leaderboard')) || [];
+      leaderboard.push(entry);
+      leaderboard.sort((a, b) => b.score - a.score);
+      leaderboard = leaderboard.slice(0, 5);
+      localStorage.setItem('leaderboard', JSON.stringify(leaderboard));
+      alert("Score saved! 🏅");
+      showLeaderboard();
+    }
+
+    function showLeaderboard() {
+      document.getElementById('quizBox').style.display = 'none';
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('leaderboardBox').style.display = 'block';
+      const leaderboard = JSON.parse(localStorage.getItem('leaderboard')) || [];
+      const table = document.getElementById('leaderboardTable');
+      table.innerHTML = "";
+      leaderboard.forEach((e, i) => {
+        table.innerHTML += `<tr><td>${i + 1}</td><td>${e.name}</td><td>${e.score}</td></tr>`;
+      });
+    }
+
+    function goHome() {
+      document.getElementById('quizBox').style.display = 'none';
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('leaderboardBox').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
